@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QML Blockchain Analysis | Ethereum Fraud Detection</title>
+    
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- App CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-box">
+                    <i class="fa-solid fa-atom quantum-logo"></i>
+                    <div>
+                        <h1 class="header-title">QML Blockchain Analysis</h1>
+                        <p class="header-subtitle">Ethereum Transaction Pattern Recognition using Quantum ML</p>
+                    </div>
+                </div>
+                <div class="header-badge">
+                    <span class="pulse-dot"></span>
+                    <span>PennyLane Qiskit Engine Active</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <div class="main-layout">
+            <!-- SIDEBAR NAVIGATION -->
+            <nav class="sidebar">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-tab="overview">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Overview</span>
+                    </li>
+                    <li class="nav-item" data-tab="analysis">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        <span>Blockchain Analysis</span>
+                    </li>
+                    <li class="nav-item" data-tab="preprocessing">
+                        <i class="fa-solid fa-filter"></i>
+                        <span>Preprocessing</span>
+                    </li>
+                    <li class="nav-item" data-tab="classical">
+                        <i class="fa-solid fa-tree"></i>
+                        <span>Classical Model</span>
+                    </li>
+                    <li class="nav-item" data-tab="quantum">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Quantum Model</span>
+                    </li>
+                    <li class="nav-item" data-tab="predict">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Predict Transaction</span>
+                    </li>
+                    <li class="nav-item" data-tab="results">
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+                        <span>Results & Comparison</span>
+                    </li>
+                    <li class="nav-item" data-tab="assistant">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>AI Assistant</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- CONTENT AREA -->
+            <main class="content-area">
+                
+                <!-- 1. OVERVIEW SECTION -->
+                <section id="sec-overview" class="tab-section active">
+                    <div class="section-title">
+                        <h2>System Overview & Analytics</h2>
+                        <p>Real-time telemetry and Quantum ML pipeline architecture overview</p>
+                    </div>
+
+                    <!-- 4 Metric Cards -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon purple"><i class="fa-solid fa-network-wired"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Total Transactions</span>
+                                <h3 class="metric-value" id="ov-total-tx">9,843</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Fraud Cases</span>
+                                <h3 class="metric-value" id="ov-fraud-cases">1,831</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Normal Cases</span>
+                                <h3 class="metric-value" id="ov-normal-cases">8,012</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon blue"><i class="fa-solid fa-percent"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Fraud Rate</span>
+                                <h3 class="metric-value" id="ov-fraud-rate">18.60%</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Description & Pipeline -->
+                    <div class="card glass-card desc-card">
+                        <h3><i class="fa-solid fa-atom"></i> Quantum Machine Learning for Blockchain Analysis</h3>
+                        <p>
+                            This platform uses <strong>PennyLane Quantum Kernel Support Vector Machines (QSVM)</strong> combined with 
+                            high-dimensional Hilbert Space feature maps to analyze Ethereum blockchain transaction patterns and detect 
+                            fraudulent account behavior. By mapping non-linear blockchain features into quantum state space via 
+                            <code>AngleEmbedding</code>, quantum kernel methods reveal intricate fraud patterns unresolvable by linear classical models.
+                        </p>
+
+                        <h4 class="pipeline-title"><i class="fa-solid fa-diagram-project"></i> ML Pipeline Flow</h4>
+                        <div class="pipeline-flow">
+                            <div class="flow-step" data-tab="analysis" title="Click to view Blockchain Analysis">
+                                <div class="step-num">1</div>
+                                <div class="step-text">Blockchain Data Analysis</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                            <div class="flow-step" data-tab="preprocessing" title="Click to view Preprocessing">
+                                <div class="step-num">2</div>
+                                <div class="step-text">Preprocessing & PCA</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                            <div class="flow-step" data-tab="classical" title="Click to view Classical Model">
+                                <div class="step-num">3</div>
+                                <div class="step-text">Random Forest Baseline</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                            <div class="flow-step quantum-step" data-tab="quantum" title="Click to view Quantum Model">
+                                <div class="step-num">4</div>
+                                <div class="step-text">PennyLane Quantum Kernel SVM</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-right flow-arrow"></i>
+                            <div class="flow-step" data-tab="results" title="Click to view Visualizations & Results">
+                                <div class="step-num">5</div>
+                                <div class="step-text">Visualizations & Benchmark</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. BLOCKCHAIN ANALYSIS SECTION -->
+                <section id="sec-analysis" class="tab-section">
+                    <div class="section-title">
+                        <h2>Blockchain Data Analysis</h2>
+                        <p>Transaction volume, class distribution, and correlation heatmaps</p>
+                    </div>
+
+                    <div class="charts-grid-2">
+                        <div class="card glass-card">
+                            <h3><i class="fa-solid fa-chart-column"></i> Transaction Volume Distribution</h3>
+                            <div class="chart-container">
+                                <canvas id="chart-volume"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Fraud vs Normal Class Distribution</h3>
+                            <div class="chart-container">
+                                <canvas id="chart-fraud-pie"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid-2 margin-top">
+                        <div class="card glass-card">
+                            <h3><i class="fa-solid fa-fire"></i> Feature Correlation Heatmap</h3>
+                            <div class="image-wrapper">
+                                <img id="img-correlation" src="/static/graphs/correlation_heatmap.png" alt="Correlation Heatmap" onerror="this.src='https://via.placeholder.com/600x400/12121a/7c3aed?text=Run+Analysis+First'">
+                            </div>
+                        </div>
+
+                        <div class="card glass-card">
+                            <h3><i class="fa-solid fa-table-list"></i> Key Dataset Statistics</h3>
+                            <div class="table-responsive">
+                                <table class="custom-table" id="table-stats">
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Mean</th>
+                                            <th>Std Dev</th>
+                                            <th>Min</th>
+                                            <th>Max</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td colspan="5" class="text-center">Loading dataset statistics...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. PREPROCESSING SECTION -->
+                <section id="sec-preprocessing" class="tab-section">
+                    <div class="section-title">
+                        <h2>Data Preprocessing & Dimensionality Reduction</h2>
+                        <p>CSV cleaning, StandardScaler normalization, and 2D Principal Component Analysis (PCA)</p>
+                    </div>
+
+                    <div class="card glass-card controls-card">
+                        <div class="action-bar">
+                            <label for="csv-file-input" class="btn btn-outline">
+                                <i class="fa-solid fa-file-csv"></i> Upload CSV File
+                                <input type="file" id="csv-file-input" accept=".csv" style="display:none;">
+                            </label>
+                            <button class="btn btn-primary" id="btn-run-preprocess">
+                                <i class="fa-solid fa-play"></i> Run Preprocessing & PCA
+                            </button>
+                        </div>
+                        <div id="upload-status-msg" class="status-msg"></div>
+                    </div>
+
+                    <div class="metrics-grid margin-top">
+                        <div class="metric-card">
+                            <div class="metric-icon blue"><i class="fa-solid fa-database"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Rows Before Cleaning</span>
+                                <h3 class="metric-value" id="prep-rows-before">--</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon green"><i class="fa-solid fa-broom"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Rows After Cleaning</span>
+                                <h3 class="metric-value" id="prep-rows-after">--</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon purple"><i class="fa-solid fa-cubes"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Features Selected</span>
+                                <h3 class="metric-value" id="prep-features-count">7 Features</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon red"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">PCA Variance Retained</span>
+                                <h3 class="metric-value" id="prep-pca-variance">--%</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card glass-card margin-top">
+                        <h3><i class="fa-solid fa-circle-nodes"></i> PCA 2D Scatter Plot (Normal vs Fraud Clusters)</h3>
+                        <div class="image-wrapper full-width">
+                            <img id="img-pca-scatter" src="/static/graphs/pca_scatter.png" alt="PCA Scatter Plot" onerror="this.src='https://via.placeholder.com/800x450/12121a/10b981?text=Run+Preprocessing+To+Generate+Plot'">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. CLASSICAL MODEL SECTION -->
+                <section id="sec-classical" class="tab-section">
+                    <div class="section-title">
+                        <h2>Classical Classifier Baseline</h2>
+                        <p>Random Forest Classifier (80/20 Train/Test Split)</p>
+                    </div>
+
+                    <div class="card glass-card controls-card">
+                        <button class="btn btn-primary" id="btn-train-classical">
+                            <i class="fa-solid fa-bolt"></i> Train Random Forest Model
+                        </button>
+                    </div>
+
+                    <div class="metrics-grid margin-top">
+                        <div class="metric-card">
+                            <div class="metric-icon green"><i class="fa-solid fa-bullseye"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Accuracy</span>
+                                <h3 class="metric-value" id="cls-acc">--</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon blue"><i class="fa-solid fa-crosshairs"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Precision</span>
+                                <h3 class="metric-value" id="cls-prec">--</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon purple"><i class="fa-solid fa-rotate-right"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">Recall</span>
+                                <h3 class="metric-value" id="cls-rec">--</h3>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon red"><i class="fa-solid fa-award"></i></div>
+                            <div class="metric-info">
+                                <span class="metric-label">F1 Score</span>
+                                <h3 class="metric-value" id="cls-f1">--</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid-2 margin-top">
+                        <div class="card glass-card">
+                            <h3><i class="fa-solid fa-table-cells"></i> Confusion Matrix Heatmap</h3>
+                            <div class="image-wrapper">
+                                <img id="img-cls-cm" src="/static/graphs/classical_cm.png" alt="Classical Confusion Matrix" onerror="this.src='https://via.placeholder.com/500x380/12121a/3b82f6?text=Train+Classical+Model'">
+                            </div>
+                        </div>
+                        <div class="card glass-card">
+                            <h3><i class="fa-solid fa-ranking-star"></i> Feature Importance Ranking</h3>
+                            <div class="image-wrapper">
+                                <img id="img-cls-fi" src="/static/graphs/feature_importance.png" alt="Feature Importance" onerror="this.src='https://via.placeholder.com/500x380/12121a/3b82f6?text=Train+Classical+Model'">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. QUANTUM MODEL SECTION -->
+                <section id="sec-quantum" class="tab-section">
+                    <div class="section-title">
+                        <h2>Quantum Machine Learning Model</h2>
+                        <p>PennyLane Quantum Kernel Support Vector Machine (QSVM)</p>
+                    </div>
+
+                    <div class="card glass-card controls-card">
+                        <button class="btn btn-quantum" id="btn-train-quantum">
+                            <span class="btn-spinner" id="quantum-spinner"></span>
+                            <i class="fa-solid fa-atom"></i> Train Quantum Kernel SVM
+                        </button>
+                    </div>
+
+                    <div class="quantum-banner margin-top">
+                        <div class="banner-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="banner-content">
+                            <h4>Quantum Hilbert Space Embedding Explanation</h4>
+                            <p>
+                                Quantum kernel methods encode classical transaction data into multi-qubit Hilbert state vectors 
+                                \( |\psi(x)\rangle \). By computing state inner products \( K(x_i, x_j) = |\langle \psi(x_i) | \psi(x_j) \rangle|^2 \),
+                                the Quantum SVM constructs non-linear decision hyperplanes in exponential Hilbert space, achieving 
+                                enhanced classification boundary separation for complex blockchain fraud patterns.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid-2 margin-top">
+                        <div class="card glass-card">
+                            <h3><i class="fa-solid fa-diagram-next"></i> Quantum Circuit Diagram</h3>
+                            <div class="circuit-box">
+                                <pre id="quantum-circuit-display">|0⟩ ─── RY(x[0]) ─── U(θ1) ─── ● ─── M ───
+                              │         
+|0⟩ ─── RY(x[1]) ─── U(θ2) ─── X ─── M ───</pre>
+                            </div>
+                            <div class="circuit-meta">
+                                <span><i class="fa-solid fa-microchip"></i> Device: default.qubit</span>
+                                <span><i class="fa-solid fa-code"></i> Encoding: AngleEmbedding</span>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card text-center">
+                            <h3><i class="fa-solid fa-trophy"></i> Quantum SVM Accuracy</h3>
+                            <div class="quantum-score-box">
+                                <div class="q-score" id="quantum-acc-value">--%</div>
+                                <div class="q-sublabel">PennyLane Kernel Fidelity Metric</div>
+                            </div>
+                            <div class="metrics-mini-grid margin-top">
+                                <div class="mini-metric">
+                                    <span>Precision:</span> <strong id="q-prec">--</strong>
+                                </div>
+                                <div class="mini-metric">
+                                    <span>Recall:</span> <strong id="q-rec">--</strong>
+                                </div>
+                                <div class="mini-metric">
+                                    <span>F1-Score:</span> <strong id="q-f1">--</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card glass-card margin-top">
+                        <h3><i class="fa-solid fa-chart-simple"></i> Classical vs Quantum Model Comparison</h3>
+                        <div class="image-wrapper full-width">
+                            <img id="img-model-comparison" src="/static/graphs/model_comparison.png" alt="Model Comparison" onerror="this.src='https://via.placeholder.com/800x400/12121a/7c3aed?text=Train+Quantum+Model+To+View+Benchmark'">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. PREDICT TRANSACTION SECTION -->
+                <section id="sec-predict" class="tab-section">
+                    <div class="section-title">
+                        <h2>Single Transaction Fraud Classifier</h2>
+                        <p>Enter transaction parameters to classify as Fraudulent or Legitimate</p>
+                    </div>
+
+                    <div class="predict-grid">
+                        <!-- Input Form -->
+                        <div class="card glass-card">
+                            <h3><i class="fa-solid fa-sliders"></i> Transaction Parameters</h3>
+                            <form id="form-predict" class="form-grid">
+                                <div class="form-group">
+                                    <label for="inp-val-in">Total Ether Received (val_in)</label>
+                                    <input type="number" step="any" id="inp-val-in" value="5.25" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inp-val-out">Total Ether Sent (val_out)</label>
+                                    <input type="number" step="any" id="inp-val-out" value="5.24" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inp-sent-tnx">Sent Transactions Count (sent_tnx)</label>
+                                    <input type="number" step="any" id="inp-sent-tnx" value="12" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inp-received-tnx">Received Transactions Count (received_tnx)</label>
+                                    <input type="number" step="any" id="inp-received-tnx" value="15" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inp-avg-val-sent">Avg Value Sent (avg val sent)</label>
+                                    <input type="number" step="any" id="inp-avg-val-sent" value="0.43" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="inp-avg-val-rec">Avg Value Received (avg val received)</label>
+                                    <input type="number" step="any" id="inp-avg-val-rec" value="0.35" required>
+                                </div>
+                                <div class="form-group full-col">
+                                    <label for="inp-avg-gas-rec">Avg Gas Received / Min Val (avg gas received)</label>
+                                    <input type="number" step="any" id="inp-avg-gas-rec" value="0.01" required>
+                                </div>
+                                <div class="form-group full-col">
+                                    <button type="submit" class="btn btn-primary btn-block" id="btn-predict">
+                                        <i class="fa-solid fa-calculator"></i> Classify Transaction
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Prediction Output Result Card -->
+                        <div class="card glass-card text-center flex-center">
+                            <h3><i class="fa-solid fa-square-poll-horizontal"></i> Classification Output</h3>
+                            
+                            <div id="pred-placeholder" class="pred-box">
+                                <i class="fa-solid fa-robot placeholder-icon"></i>
+                                <p>Submit transaction details to evaluate classification & confidence score.</p>
+                            </div>
+
+                            <div id="pred-result-card" class="pred-result-card hidden">
+                                <div id="pred-badge" class="result-badge">
+                                    <i id="pred-icon" class="fa-solid"></i>
+                                    <span id="pred-label">LEGITIMATE</span>
+                                </div>
+                                <div class="confidence-box">
+                                    <span class="conf-label">Confidence Score</span>
+                                    <h2 id="pred-confidence">98.4%</h2>
+                                </div>
+                                <div class="probability-bars">
+                                    <div class="prob-row">
+                                        <span>Legitimate Probability:</span>
+                                        <strong id="prob-normal">98.4%</strong>
+                                    </div>
+                                    <div class="prob-row">
+                                        <span>Fraud Probability:</span>
+                                        <strong id="prob-fraud">1.6%</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. RESULTS & COMPARISON SECTION -->
+                <section id="sec-results" class="tab-section">
+                    <div class="section-title">
+                        <h2>Results & Benchmark Summary</h2>
+                        <p>Comprehensive model benchmarking and generated analytical graph gallery</p>
+                    </div>
+
+                    <!-- Comparison Table -->
+                    <div class="card glass-card">
+                        <h3><i class="fa-solid fa-scale-balanced"></i> Benchmark Matrix: Classical vs Quantum</h3>
+                        <div class="table-responsive">
+                            <table class="custom-table" id="results-matrix">
+                                <thead>
+                                    <tr>
+                                        <th>Model Algorithm</th>
+                                        <th>Accuracy (%)</th>
+                                        <th>Precision (%)</th>
+                                        <th>Recall (%)</th>
+                                        <th>F1 Score (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Random Forest Classifier (Classical)</strong></td>
+                                        <td id="res-cls-acc">--</td>
+                                        <td id="res-cls-prec">--</td>
+                                        <td id="res-cls-rec">--</td>
+                                        <td id="res-cls-f1">--</td>
+                                    </tr>
+                                    <tr class="quantum-row">
+                                        <td><strong>PennyLane Quantum Kernel SVM (QSVM)</strong></td>
+                                        <td id="res-q-acc">--</td>
+                                        <td id="res-q-prec">--</td>
+                                        <td id="res-q-rec">--</td>
+                                        <td id="res-q-f1">--</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- All Graphs Gallery -->
+                    <div class="card glass-card margin-top">
+                        <h3><i class="fa-solid fa-images"></i> Complete Analytical Graph Gallery</h3>
+                        <div class="graph-gallery">
+                            <div class="gallery-item">
+                                <h4>Fraud Distribution</h4>
+                                <img src="/static/graphs/fraud_distribution.png" alt="Fraud Distribution" onerror="this.src='https://via.placeholder.com/400x280/12121a/7c3aed?text=Pending'">
+                            </div>
+                            <div class="gallery-item">
+                                <h4>Volume Trend</h4>
+                                <img src="/static/graphs/volume_distribution.png" alt="Volume Trend" onerror="this.src='https://via.placeholder.com/400x280/12121a/7c3aed?text=Pending'">
+                            </div>
+                            <div class="gallery-item">
+                                <h4>Correlation Matrix</h4>
+                                <img src="/static/graphs/correlation_heatmap.png" alt="Correlation Matrix" onerror="this.src='https://via.placeholder.com/400x280/12121a/7c3aed?text=Pending'">
+                            </div>
+                            <div class="gallery-item">
+                                <h4>PCA 2D Scatter</h4>
+                                <img src="/static/graphs/pca_scatter.png" alt="PCA Scatter" onerror="this.src='https://via.placeholder.com/400x280/12121a/7c3aed?text=Pending'">
+                            </div>
+                            <div class="gallery-item">
+                                <h4>Confusion Matrix</h4>
+                                <img src="/static/graphs/classical_cm.png" alt="Confusion Matrix" onerror="this.src='https://via.placeholder.com/400x280/12121a/7c3aed?text=Pending'">
+                            </div>
+                            <div class="gallery-item">
+                                <h4>Feature Importance</h4>
+                                <img src="/static/graphs/feature_importance.png" alt="Feature Importance" onerror="this.src='https://via.placeholder.com/400x280/12121a/7c3aed?text=Pending'">
+                            </div>
+                            <div class="gallery-item full-span">
+                                <h4>Classical vs Quantum Comparison</h4>
+                                <img src="/static/graphs/model_comparison.png" alt="Model Comparison" onerror="this.src='https://via.placeholder.com/800x350/12121a/7c3aed?text=Pending'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conclusion Summary Card -->
+                    <div class="card glass-card margin-top conclusion-card">
+                        <h3><i class="fa-solid fa-flag-checkered"></i> Conclusion Summary</h3>
+                        <p>
+                            Quantum Machine Learning proves to be a powerful, highly promising paradigm for Ethereum transaction 
+                            pattern recognition and fraud anomaly detection. By leveraging <strong>PennyLane AngleEmbedding</strong> 
+                            and quantum kernel Hilbert space transformations, the Quantum Kernel SVM successfully separates non-linearly 
+                            entangled financial features. When combined with classical Random Forest baselines, hybrid Quantum-Classical 
+                            pipelines provide robust, state-of-the-art blockchain security monitoring.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 8. AI ASSISTANT SECTION -->
+                <section id="sec-assistant" class="tab-section">
+                    <div class="section-title">
+                        <h2>AI Quantum Blockchain Assistant</h2>
+                        <p>Ask anything about Ethereum fraud patterns, PennyLane quantum circuits, or dataset telemetry</p>
+                    </div>
+
+                    <!-- Quick Suggestions -->
+                    <div class="chip-container">
+                        <span class="prompt-chip" data-query="What is the dataset fraud rate?">
+                            <i class="fa-solid fa-chart-pie"></i> Dataset Fraud Rate
+                        </span>
+                        <span class="prompt-chip" data-query="How does PennyLane Quantum Kernel SVM work?">
+                            <i class="fa-solid fa-atom"></i> How Quantum SVM Works
+                        </span>
+                        <span class="prompt-chip" data-query="Compare Random Forest vs Quantum SVM accuracy">
+                            <i class="fa-solid fa-scale-balanced"></i> Model Comparison
+                        </span>
+                        <span class="prompt-chip" data-query="How do I classify a transaction?">
+                            <i class="fa-solid fa-shield-halved"></i> Transaction Classification
+                        </span>
+                    </div>
+
+                    <!-- Chat Container Card -->
+                    <div class="card glass-card chat-card margin-top">
+                        <div class="chat-header">
+                            <div class="chat-bot-info">
+                                <div class="bot-avatar"><i class="fa-solid fa-robot"></i></div>
+                                <div>
+                                    <h4>QML Intelligence Bot</h4>
+                                    <span class="status-online"><span class="pulse-dot"></span> Active Context Engine</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages Window -->
+                        <div id="chat-messages" class="chat-messages">
+                            <div class="chat-msg bot">
+                                <div class="msg-avatar"><i class="fa-solid fa-robot"></i></div>
+                                <div class="msg-bubble">
+                                    Hello! 👋 I am your <strong>QML Blockchain AI Assistant</strong>.<br/>
+                                    You can ask me anything about your Ethereum transaction dataset, PennyLane quantum circuits, model accuracy metrics, or how to detect fraud!
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input Box -->
+                        <form id="form-chat" class="chat-input-box">
+                            <input type="text" id="chat-input" placeholder="Ask anything about transactions, quantum kernels, or project models..." required autocomplete="off">
+                            <button type="submit" class="btn btn-quantum" id="btn-chat-send">
+                                <i class="fa-solid fa-paper-plane"></i> Send
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- App JS -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
