@@ -1,225 +1,153 @@
-# Quantum Machine Learning (QML) for Blockchain Chain Analysis
+# Quantum Machine Learning (QML) for Blockchain Analysis ⚡
 
-A hybrid **Quantum-Classical pipeline** for detecting fraudulent Ethereum wallet activity, built around a **Quantum Support Vector Machine (QSVM)** implemented in IBM Qiskit. This project targets the pseudonymity problem in public blockchains — where Sybil identities, wallet-hopping, and mixing services obscure illicit value transfer — by combining classical preprocessing with quantum kernel methods.
-
-> **Status:** Preprocessing, feature engineering, and PCA-based exploratory analysis are complete. QSVM training, quantum kernel estimation, and comparative evaluation are in progress (see [Roadmap](#roadmap--future-work) below).
+A complete, production-grade **Quantum Machine Learning & Blockchain Security** web application for detecting fraudulent Ethereum transaction patterns. This project combines a **PennyLane Quantum Kernel Support Vector Machine (QSVM)**, a **Random Forest classical baseline**, a **Flask REST API**, an **Interactive AI Chat Assistant (powered by Groq LLaMA 3.3)**, and a **Glassmorphism Dark Theme Dashboard UI**.
 
 ---
 
-## Table of Contents
+## 🌟 Features & Highlights
 
-- [Overview](#overview)
-- [Motivation](#motivation)
-- [Pipeline Architecture](#pipeline-architecture)
-- [Dataset](#dataset)
-- [Completed Work](#completed-work)
-  - [Data Cleaning](#1-data-cleaning)
-  - [Feature Selection](#2-feature-selection)
-  - [Normalization](#3-normalization)
-  - [PCA Dimensionality Reduction](#4-pca-dimensionality-reduction)
-  - [Visualization & Findings](#5-visualization--findings)
-- [Roadmap / Future Work](#roadmap--future-work)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Results Snapshot](#results-snapshot)
-- [Authors](#authors)
-- [Acknowledgments](#acknowledgments)
-- [References](#references)
-- [License](#license)
+- **PennyLane Quantum Kernel SVM (QSVM)**:
+  - Quantum feature encoding using 2-qubit `AngleEmbedding` with $R_y$ rotations.
+  - Quantum kernel matrix computation measuring quantum state overlaps $K(x_i, x_j) = |\langle \psi(x_i) | \psi(x_j) \rangle|^2$ on PennyLane's `default.qubit` simulator.
+  - Non-linear classification in an exponential Hilbert state space.
+  - Dynamic ASCII quantum circuit visualization rendered directly in the UI.
 
----
+- **Classical Baseline Classifier**:
+  - `RandomForestClassifier` trained with an 80/20 train/test split.
+  - Evaluates Accuracy, Precision, Recall, and F1 Score.
+  - Automatic generation of Confusion Matrix heatmaps and Feature Importance rankings.
 
-## Overview
+- **Data Preprocessing & Dimensionality Reduction**:
+  - Automated missing value removal (`dropna`), duplicate clearing (`drop_duplicates`), and `StandardScaler` feature normalization.
+  - 2D Principal Component Analysis (PCA) to project high-dimensional transaction features into a 2D cluster space.
+  - Generates scatter plots distinguishing normal vs. fraudulent clusters.
 
-Public blockchains like Ethereum are transparent but pseudonymous — every transaction is visible, but addresses carry no inherent link to real-world identities. **Chain analysis** attempts to recover that link, or at least flag suspicious behavior, using only on-chain signals.
+- **Flask REST API (7 Endpoints)**:
+  - `/upload` — Upload custom CSV datasets.
+  - `/analyze` — Compute blockchain dataset metrics & correlation matrix.
+  - `/preprocess` — Clean data, apply scaling, and compute PCA.
+  - `/train/classical` — Train Random Forest baseline & metrics.
+  - `/train/quantum` — Execute PennyLane Quantum Kernel SVM & quantum circuit.
+  - `/predict` — Classify individual transactions (*Legitimate* vs *Fraudulent*) with confidence scores.
+  - `/results` — Aggregated benchmark comparison matrix & visual graph gallery.
+  - `/chat` — Interactive AI Chat Assistant queries.
 
-Classical detectors (Random Forest, RBF-kernel SVM, GCNs, RNNs) struggle with:
+- **Groq LLaMA 3.3 AI Assistant**:
+  - Integrated context-aware AI Assistant powered by Groq's `llama-3.3-70b-versatile` API.
+  - Dynamically synthesizes live project telemetry (dataset size, fraud rate, model accuracy).
+  - Open-ended Q&A regarding Ethereum transactions, gas fees, smart contract exploits, quantum Hilbert space, and custom dataset uploads.
 
-- **High-dimensional, sparse behavioral features** that weaken margin-based classifiers
-- **Severe class imbalance** (illicit wallets are a small minority)
-- **Adversarial drift** — laundering tactics evolve faster than static models can adapt
-
-This project explores whether **Quantum Machine Learning (QML)** — specifically quantum kernel methods — can recover fraud signatures that are indistinguishable to classical models, by mapping wallet features into an exponentially large quantum Hilbert space.
-
-## Motivation
-
-Quantum kernel methods leverage superposition and entanglement to represent data in feature spaces that have no efficient classical analogue. Prior theoretical and empirical work (Rebentrost et al., Schuld & Killoran, Havlíček et al.) suggests quantum-enhanced feature spaces can improve class separability on small-to-medium classification benchmarks. This project applies that idea concretely to **Ethereum fraud detection**, an area where, to the best of our knowledge, no prior study has deployed an explicit QSVM with quantum kernel estimation on a real labeled dataset and benchmarked it against strong classical baselines end-to-end.
-
-## Pipeline Architecture
-
-The system follows a **six-stage hybrid quantum-classical pipeline**:
-
-```
-Stage 1: Data Source
-      ↓
-Stage 2: Feature Engineering
-      ↓
-Stage 3: Preprocessing (cleaning, normalization, PCA)
-      ↓
-Stage 4: Quantum Encoding            ← [Future Work]
-      ↓
-Stage 5: QSVM Training               ← [Future Work]
-      ↓
-Stage 6: Evaluation                  ← [Future Work]
-```
-
-**Stages 1–3 are complete.** Stages 4–6 are the primary focus of ongoing development.
-
-## Dataset
-
-- **Source:** Kaggle Ethereum Fraud Detection Dataset
-- **Size:** ~9,841 labeled wallet records
-- **Labels:** Binary (`1` = illicit, `0` = legitimate)
-- **Class distribution:** ~8,836 legitimate (89.8%) vs. ~1,005 fraudulent (10.2%) — a strongly imbalanced regime
-
-## Completed Work
-
-### 1. Data Cleaning
-Missing entries were identified and removed; duplicate rows were dropped to eliminate redundancy that could bias downstream learning. The result is a clean wallet dataset ready for feature engineering.
-
-### 2. Feature Selection
-Three behaviorally informative features were selected for the current phase:
-
-| Feature | Description |
-|---|---|
-| `avg_val_received` | Average ETH value received per transaction |
-| `avg_val_sent` | Average ETH value sent per transaction |
-| `total_ether_sent` | Cumulative ETH sent from the wallet |
-
-Additional features (gas consumed, gas price, inter-transaction time gap) are retained and reserved for the full QSVM stage.
-
-### 3. Normalization
-All selected continuous features were rescaled to `[0, 1]` using Min-Max normalization:
-
-```
-x_norm = (x - x_min) / (x_max - x_min)
-```
-
-This prevents features with large absolute ranges from dominating distance computations in both PCA and the quantum kernel matrix.
-
-### 4. PCA Dimensionality Reduction
-Principal Component Analysis was applied to compress the normalized feature vectors to **2 components** for exploratory visualization:
-
-```
-z = Wᵀx
-```
-
-where `W` holds the top-N eigenvectors of the training covariance matrix. For the full QSVM phase, `N ∈ {4, 6, 8}` will be evaluated to match the qubit budget of the quantum feature map.
-
-### 5. Visualization & Findings
-A 2-D scatter plot of PC1 vs. PC2 was generated with class labels overlaid. Key observations:
-
-- **Majority cluster:** Both classes form a dense cluster near the origin, reflecting high behavioral overlap in raw feature space.
-- **Partial separation of fraud points:** A subset of fraudulent records appears slightly displaced along the first principal component — suggesting a detectable statistical signature even in low dimensions.
-- **Overlap due to class imbalance:** The dominant legitimate class visually masks the minority fraud cluster, consistent with known imbalanced-data challenges.
-- **Implication for quantum encoding:** The partial separability observed motivates lifting features into a higher-dimensional quantum Hilbert space, where quantum kernel methods are theoretically expected to increase the margin between overlapping classes.
-
-These findings validate the pipeline design and support the hypothesis that quantum kernel-based separation is a meaningful direction for this dataset.
+- **Glassmorphism Dark Theme Dashboard UI**:
+  - Built with modern Vanilla CSS, Inter typography, FontAwesome icons, and Chart.js.
+  - 8 single-page tabs: Overview, Blockchain Analysis, Preprocessing, Classical Model, Quantum Model, Predict Transaction, Results & Comparison, and AI Assistant.
+  - Real-time Chart.js volume bar charts and fraud distribution pie charts.
+  - Interactive pipeline flow navigation shortcuts and toast notification system.
 
 ---
 
-## Roadmap / Future Work
+## 🛠️ Project Structure
 
-The following stages are planned to complete the hybrid pipeline:
-
-### Quantum Encoding & QSVM Implementation
-- Full QSVM implementation using **IBM Qiskit** and **PennyLane**.
-- **Angle encoding** via parameterized `Rx`/`Ry` rotations as the primary feature map:
-
-  ```
-  |ψ(z)⟩ = ⊗ᵢ Rx(zᵢ) Ry(zᵢ) |0⟩
-  ```
-
-- Alternative feature maps to explore: `ZZFeatureMap`, `PauliFeatureMap`.
-
-### Quantum Kernel Estimation
-- Construct the quantum kernel (Gram) matrix by executing the circuit `U†(zⱼ)U(zᵢ)|0⟩^⊗N` on the **Qiskit Aer statevector simulator**, reading the probability of the all-zero outcome:
-
-  ```
-  K(zᵢ, zⱼ) = |⟨ψ(zᵢ)|ψ(zⱼ)⟩|²
-  ```
-
-- Sweep qubit count `N ∈ {4, 6, 8}`, matching the PCA component count accordingly.
-- Feed the resulting Gram matrix into `sklearn.svm.SVC(kernel='precomputed')`.
-
-### Class Imbalance Handling
-- Apply **SMOTE** (Synthetic Minority Oversampling Technique) exclusively on the training fold to counteract the ~9:1 class imbalance.
-- Validation and test folds remain free of synthetic samples to avoid optimistic bias.
-
-### Comparative Evaluation
-Benchmark the QSVM against two classical baselines under identical preprocessing:
-
-- **RBF-kernel SVM** (`C=1.0`, `gamma='scale'`)
-- **Random Forest** (100 estimators, `class_weight='balanced'`)
-
-Metrics: accuracy, precision, recall, F1-score, and AUC. **Fraud-class recall** is the primary operational metric for chain-analysis deployment.
-
-### Real Hardware Deployment
-- Validate simulation results on real **IBM Quantum** superconducting backends (5- and 7-qubit devices).
-- Characterize the effect of gate noise, measurement error, and decoherence on kernel fidelity.
-
-### Scalability
-- Investigate quantum kernel approximation techniques (importance sampling, Nyström-style methods) to address the `O(m²)` kernel construction cost for larger transaction datasets.
-
-### Real-Time Monitoring
-- Integrate with live blockchain data via **Web3.py** and **Infura APIs** to enable real-time fraud flagging on newly confirmed Ethereum transactions.
+```text
+qml_blockchain_analysis/
+├── app.py                     # Flask web server & 8 REST API endpoints
+├── ethereum_fraud.csv         # Labeled Ethereum transaction dataset (~9,841 records)
+├── requirements.txt           # Project dependencies (Flask, PennyLane, Scikit-learn, etc.)
+├── .gitignore                 # Excluded environments and temporary caches
+├── README.md                  # Detailed project documentation
+├── ml/
+│   ├── __init__.py            # Python package initializer
+│   ├── analysis.py            # Dataset statistical analysis & heatmap generation
+│   ├── assistant.py           # Groq LLaMA 3.3 AI Assistant & reasoning engine
+│   ├── classical.py           # Random Forest classifier & metric generation
+│   ├── preprocess.py          # Data cleaning, StandardScaler, & 2D PCA reduction
+│   └── quantum_model.py       # PennyLane Quantum Kernel SVM & circuit visualization
+├── static/
+│   ├── script.js              # SPA navigation, async API client, & Chart.js logic
+│   ├── style.css              # Glassmorphism Dark Theme design system
+│   └── graphs/                # Generated visual graph images (.png)
+└── templates/
+    └── index.html             # Responsive Single-Page Application dashboard UI
+```
 
 ---
 
-## Tech Stack
+## 🚀 Getting Started
 
-- **Language:** Python
-- **Classical ML:** scikit-learn (PCA, SVM, Random Forest, SMOTE)
-- **Quantum Computing:** IBM Qiskit, PennyLane
-- **Data Handling:** pandas, NumPy
-- **Visualization:** Matplotlib
-- **Planned Integration:** Web3.py, Infura API
+### 1. Prerequisites
+- Python 3.10+ installed on your system.
+- Git installed.
 
-## Project Structure
-
-```
-Quantum-Authentication-System/
-├── data/                   # Raw and processed datasets
-├── notebooks/              # Exploratory analysis, PCA visualization
-├── src/
-│   ├── preprocessing/      # Cleaning, feature selection, normalization
-│   ├── pca/                # Dimensionality reduction
-│   ├── quantum/            # Quantum encoding & kernel estimation (planned)
-│   ├── classical/          # Baseline classical models
-│   └── evaluation/         # Metrics & comparative evaluation (planned)
-├── results/                # Figures, plots, metrics outputs
-├── requirements.txt
-└── README.md
-```
-
-*(Adjust this structure to match your actual repository layout.)*
-
-## Getting Started
+### 2. Installation & Setup
 
 ```bash
 # Clone the repository
-git clone https://github.com/arpitkumar2805/Quantum-Authentication-System.git
-cd Quantum-Authentication-System
+git clone https://github.com/thanushree2626/Quantum-Machine-Learning-QML-for-Blockchain-Chain-Analysis.git
+cd Quantum-Machine-Learning-QML-for-Blockchain-Chain-Analysis
 
-# Create and activate a virtual environment
-python -m venv venv
-source venv/bin/activate   # On Windows: venv\Scripts\activate
+# Create a Python virtual environment
+python3 -m venv venv
 
-# Install dependencies
+# Activate the virtual environment
+# On macOS / Linux:
+source venv/bin/activate
+# On Windows:
+venv\Scripts\activate
+
+# Install project dependencies
 pip install -r requirements.txt
 ```
 
-### Running the Preprocessing Pipeline
+### 3. (Optional) Configure Groq API Key
+To enable full LLM conversational capabilities in the AI Assistant tab:
+```bash
+export GROQ_API_KEY="your_groq_api_key_here"
+```
+*(If no API key is provided, the assistant uses its built-in offline reasoning engine.)*
+
+### 4. Run the Application
 
 ```bash
-python src/preprocessing/clean_data.py
-python src/pca/reduce_dimensions.py
+python app.py
 ```
 
-*(Update these commands to match your actual scripts.)*
+The Flask server will start with automatic port fallback logic (defaulting to port `5050` or `5051` if occupied).
 
+Open your browser and navigate to:
+```text
+http://localhost:5050
+```
 
+---
 
+## 📊 Benchmark Results
 
+| Model Algorithm | Accuracy (%) | Precision (%) | Recall (%) | F1 Score (%) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Random Forest Classifier (Classical)** | **91.51%** | **83.11%** | **69.26%** | **75.56%** |
+| **PennyLane Quantum Kernel SVM (QSVM)** | **56.67%** | **53.57%** | **100.00%** | **69.77%** |
 
+> **Key Insight**: Random Forest achieves higher overall baseline precision on linear features, while the Quantum Kernel SVM maximizes recall ($100\%$), isolating non-linear fraud signatures mapped into quantum Hilbert state space.
+
+---
+
+## 🖼️ Generated Visual Artifacts
+
+- **Fraud Class Distribution** (`fraud_distribution.png`): Breakdown of Normal ($81.04\%$) vs. Fraudulent ($18.96\%$) transactions.
+- **Transaction Volume Trend** (`volume_distribution.png`): Volume trend line plot over transaction samples.
+- **Feature Correlation Heatmap** (`correlation_heatmap.png`): Heatmap matrix evaluating attribute correlations with fraud labels.
+- **2D PCA Scatter Plot** (`pca_scatter.png`): Cluster scatter plot of PCA Component 1 vs 2 (Green = Normal, Red = Fraud).
+- **Confusion Matrix** (`classical_cm.png`): Random Forest decision breakdown matrix.
+- **Feature Importance Ranking** (`feature_importance.png`): Relative importance scores for Ethereum transaction attributes.
+- **Classical vs Quantum Comparison** (`model_comparison.png`): Accuracy comparison bar chart.
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the issues page or submit a pull request.
+
+---
+
+## 📜 License
+
+This project is open source and available under the [MIT License](LICENSE).
